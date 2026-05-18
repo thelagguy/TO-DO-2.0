@@ -3,16 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
     <title>TO-DO</title>
 </head>
 <body>
     <div class="main_con">
         <div class="projects_tab">
-
+            <div class="projects_header">
+                <h1>Projects</h1>
+                <button class="projects_add">New</button>
+            </div>
+            <div class="projects_list">
+               
+            </div>
         </div>
         <div class="tasks_tab">
             
         </div>
     </div>
+
+
+
+    <dialog class="projects_dialog">
+            <form class='projects_form' >
+                <div>
+                    <label for="p_i_name">Project Name</label>
+                    <input id="p_i_name" required>
+                    <button class="p_f_add" type="submit">Add</button>
+                </div>
+                  <button class="p_close" type="reset">Close</button>
+            </form>
+    </dialog>
 </body>
 </html>
