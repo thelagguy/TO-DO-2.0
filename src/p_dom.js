@@ -45,4 +45,4 @@ function displayprojects(){
     }
 }
 
-// displayprojects();
+displayprojects();

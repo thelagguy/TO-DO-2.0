@@ -5,6 +5,12 @@
     font-family: dl,spectral,monospace;
     border: none;
     outline: none;
+    
+}
+*::selection{
+    background: var(--clr-o2);
+    color: var(--clr-bg);
+    text-decoration: underline 4px solid var(--clr-o2);
 }
 @font-face {
     font-family: dl;
@@ -23,11 +29,13 @@ h1{
 hr{
     border: solid 1px var(--clr-t);
 }
+
 button{
     border-radius: 5px;
     transition: transform 0.25s ease;
     padding: 0.25rem;
     color :var(--clr-t);
+    background-color: var(--clr-o2);
 }
 
 button[type='reset']{
@@ -96,10 +104,10 @@ body{
 }
 .tasks_tab{
     border: var(--clr-o) solid 1px;
-    flex-grow: 3;
+    flex-grow: 10;
     border-radius: 10px;
 }
-.projects_dialog{
+dialog{
     scale: 2;
     background-color: var(--clr-bg);
     color: var(--clr-t);
@@ -118,20 +126,19 @@ body{
 }
 .projects_list > div{
     margin: 1rem 0;
+   
 }
 .projects_list > div >h1{
     margin: 0 1rem;
 }
 .projects_list > div:nth-child(odd){
-    /* border: 1px solid var(--clr-o); */
-    background: linear-gradient(to right,var(--clr-bg)30%,var(--clr-o2));
-    /* text-decoration: underline solid var(--clr-o) 1px; */
-    text-align: right;
+        background: linear-gradient(to right,var(--clr-bg)30%,var(--clr-o2));    
+     display: flex;
+     justify-content: right;
 }.projects_list > div:nth-child(even){
-    /* border: 1px solid var(--clr-o); */
     background: linear-gradient(to left,var(--clr-bg)30%,var(--clr-o2));
-    text-align: left;
-    /* text-decoration: underline solid var(--clr-o) 1px; */
+     display: flex;
+     justify-content: left;
 }
 
 input{
