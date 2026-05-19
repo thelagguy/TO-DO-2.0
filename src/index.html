@@ -13,14 +13,17 @@
         <div class="projects_tab">
             <div class="projects_header">
                 <h1>Projects</h1>
-                <button class="projects_add">New</button>
+                <button class="projects_add">Add/Delete Project</button>
             </div>
             <div class="projects_list">
                
             </div>
         </div>
         <div class="tasks_tab">
-            
+             <div class="tasks_header">
+                <button class="tasks_add">New Task</button>
+                <h1>Tasks</h1>
+            </div>
         </div>
     </div>
 
@@ -34,6 +37,17 @@
                     <button class="p_f_add" type="submit">Add</button>
                 </div>
                   <button class="p_close" type="reset">Close</button>
+            </form>
+            
+            <form class="projects_dlt">
+                <div>
+                    <label for="p_f_dlt_select">Delete Project</label>
+                    <select class="p_f_dlt_select" required>
+                        
+                    </select>
+                    <button class="p_f_dlt" type="submit">Delete</button>
+                </div>
+
             </form>
     </dialog>
 </body>

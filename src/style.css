@@ -25,6 +25,8 @@
 }
 h1{
     font-size: 2.5rem;
+    /* text-decoration: underline solid 1px var(--clr-o); */
+    text-shadow: 0 0 5px var(--clr-ac);
 }
 hr{
     border: solid 1px var(--clr-t);
@@ -36,7 +38,9 @@ button{
     padding: 0.25rem;
     color :var(--clr-t);
     background-color: var(--clr-o2);
+    text-shadow: 0 0 2px var(--clr-ac);
 }
+
 
 button[type='reset']{
     background-color: rgba(255, 0, 0, 0.5);
@@ -81,15 +85,14 @@ body{
    text-align: center;
    border-radius: 10px;
 }
-.projects_header{
+.projects_header ,.tasks_header{
     display: flex;
     justify-content: space-between;
     border-radius: 10px;
-
 }
-.projects_add{
-    width: 5rem;
-    font-size: 2rem;
+.projects_add,.tasks_add{
+    width: 14rem;
+    font-size: 1.3rem;
     border-radius: 10px;
     font-weight: bold;
     color: var(--clr-t);
@@ -99,6 +102,9 @@ body{
     width: 100%;
     
 }
+
+
+
 .projects_list{
     margin-top: 4rem;
 }
@@ -107,6 +113,9 @@ body{
     flex-grow: 10;
     border-radius: 10px;
 }
+
+
+
 dialog{
     scale: 2;
     background-color: var(--clr-bg);
@@ -116,30 +125,49 @@ dialog{
     padding: 1rem;
     border: 1px dashed var(--clr-o);
 }
+
+
+
 .projects_dialog::backdrop{
     backdrop-filter: blur(5px);
 }
-.projects_form{
+.projects_dialog{
+    box-shadow: inset 0px 0px 10px 0px var(--clr-ac);
+}
+.projects_form ,.projects_dlt{
     display: flex;
     flex-direction: column ;
     gap: 0.5rem;
+    margin: 1rem;
+}
+.p_f_dlt{
+    background-color: red;
 }
 .projects_list > div{
     margin: 1rem 0;
-   
+    
 }
 .projects_list > div >h1{
     margin: 0 1rem;
+    width: 100%;
 }
 .projects_list > div:nth-child(odd){
-        background: linear-gradient(to right,var(--clr-bg)30%,var(--clr-o2));    
+        background: linear-gradient(to right,var(--clr-bg)30%,var(--clr-o));    
      display: flex;
      justify-content: right;
+     text-align: right;
+     box-shadow: inset 1px 0 20px 0px var(--clr-ac);
+      transition: all 0.25s ease;
 }.projects_list > div:nth-child(even){
-    background: linear-gradient(to left,var(--clr-bg)30%,var(--clr-o2));
+    background: linear-gradient(to left,var(--clr-bg)30%,var(--clr-o));
      display: flex;
      justify-content: left;
+     text-align: left;
+     box-shadow: inset -1px 0 20px 0px var(--clr-ac);
+     transition: all 0.25s ease;
 }
+
+
 
 input{
     border: none;
