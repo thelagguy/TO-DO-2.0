@@ -6,6 +6,7 @@ const p_i_name =document.querySelector('#p_i_name') ;   ////input for project na
 const p_f_add =document.querySelector('.p_f_add'); ///dlg add button inside
 const p_close =document.querySelector('.p_close') ;
 const projects_list =document.querySelector('.projects_list') ;
+const task_list=document.querySelector('.tasks_list');
 
 const p_f_dlt_select =document.querySelector('.p_f_dlt_select');
 const p_f_dlt =document.querySelector('.p_f_dlt') ;
@@ -59,14 +60,18 @@ function displayprojects(){
     }
 }
 displayprojects();
-
+displaytasks(0);
+projects_list.firstChild.setAttribute('style',`background:none; background-color:var(--clr-o); box-shadow: none; `);
 
 projects_list.addEventListener('click',(e)=>{
-    console.log(e.target);
      if (Project.getproject(e.target.className) !=undefined){
         let temp =e.target ;
-        
-       temp.parentElement.setAttribute('style',`background:none; background-color:var(--clr-o); box-shadow: none; `);
+        projects_list.childNodes.forEach(o=>{
+            o.setAttribute('style','');
+        });
+         temp.parentElement.setAttribute('style',`background:none; background-color:var(--clr-o); box-shadow: none; `);
+            displaytasks(temp.className);
+      
         // alert(Project.getproject(e.target.className));
        
     }
@@ -101,3 +106,47 @@ p_f_dlt.addEventListener('click', (e)=>{
    
   
 }) ;
+
+function displaytasks(proj){
+    task_list.innerHTML ='';    
+    if (Project.isprojempty(proj) !=true){
+        const task=Project.gettask(proj,0);
+        
+        for (let i=0;i<task.length;i++){
+            const temp= document.createElement('div');
+
+            const check= document.createElement('input'); 
+            check.type ='checkbox';
+            
+            const name =document.createElement('h2');
+            name.textContent =task[i].taskname;
+
+            const des =document.createElement('textarea');
+            des.value =task[i].description;
+
+            const date =document.createElement('h2') ;
+            date.textContent =task[i].date;
+            
+            switch (task[i].prio) {
+                case 'HIGH':
+                    temp.setAttribute('style','border:solid 1px red;') ;
+                    break;
+                case 'MEDIUM':
+                temp.setAttribute('style','border:solid 1px yellow;') ;
+                break ;
+                
+                case 'LOW':
+                temp.setAttribute('style','border:solid 1px green;') ;
+                break;
+            }
+
+
+            task_list.appendChild(temp);
+             temp.appendChild(check);
+             temp.appendChild(name);
+             temp.appendChild(des);
+             temp.appendChild(date);
+        }
+      
+    }
+}

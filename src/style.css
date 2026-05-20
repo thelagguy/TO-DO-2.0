@@ -2,7 +2,7 @@
     margin: 0;
     box-sizing: border-box;
     padding: 0;
-    font-family: dl,spectral,monospace;
+    font-family: monospace,dl;
     border: none;
     outline: none;
     
@@ -20,8 +20,8 @@
     --clr-bg :#252323 ;
     --clr-t :rgb(255, 255, 255) ;
     --clr-ac :black ;
-    --clr-o :rgb(255, 166, 0) ;
-    --clr-o2 :rgba(255, 166, 0, 0.85);
+    --clr-o :rgb(140, 0, 255) ;
+    --clr-o2 :rgba(255, 255, 0, 0.85);
 }
 h1{
     font-size: 2.5rem;
@@ -29,7 +29,9 @@ h1{
     text-shadow: 0 0 5px var(--clr-ac);
 }
 hr{
-    border: solid 1px var(--clr-t);
+    border: solid 1px var(--clr-o   );
+    width: 100%;
+    margin-top: 3rem;
 }
 
 button{
@@ -77,6 +79,7 @@ body{
     height: 100%;
     border-radius: 10px;
     gap: 1rem;
+    transition: all 1s ease;
 }
 
 .projects_tab{
@@ -84,11 +87,14 @@ body{
    flex-grow: 1;
    text-align: center;
    border-radius: 10px;
+   transition: all 1s ease;
+   /* min-width: fit-content; */
 }
 .projects_header ,.tasks_header{
     display: flex;
     justify-content: space-between;
     border-radius: 10px;
+    width: 100%;
 }
 .projects_add,.tasks_add{
     width: 14rem;
@@ -105,13 +111,17 @@ body{
 
 
 
-.projects_list{
-    margin-top: 4rem;
-}
+/* .projects_list{
+    margin-top: 2rem;
+} */
 .tasks_tab{
     border: var(--clr-o) solid 1px;
     flex-grow: 10;
     border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 1s ease;
 }
 
 
@@ -144,7 +154,7 @@ dialog{
     background-color: red;
 }
 .projects_list > div{
-    margin: 1rem 0;
+    margin: 0 0 1rem 0;
     
 }
 .projects_list > div >h1{
@@ -179,5 +189,31 @@ input{
 input:focus{
     outline: none;
 }
-
-
+.tasks_list{
+    /* border: 1px solid var(--clr-o); */
+    display: flex;
+    
+}
+.tasks_list >div{
+    border: 1px dashed var(--clr-o);
+    margin :1rem;
+    border-radius: 5px;
+    padding: 1rem;
+    height: 4rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    width: fit-content;
+}
+textarea{
+    font-size: 1.5rem;
+    background-color: var(--clr-bg);
+    border-radius: 10px;
+    border: solid 1px var(--clr-o);
+    color: var(--clr-t);
+    max-width: calc(fit-content*2);
+}
+input[type='checkbox']{
+    scale: 3;
+    
+}
