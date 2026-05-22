@@ -26,9 +26,12 @@ class Projects{
     isprojempty(proji){
         return this.#projects[proji].tasks.length ==0 ? true : false ;
     }
+    deletetask(proji,taski){
+        this.#projects[proji].tasks.splice(taski,1); 
+    }
 }
-const Project =new Projects; ///create new one everytime load or store in persitance ;
-Project.createproject('Shopping');
-Project.createtask(0,"Get bread and snacks","Remember brown not white","Every Second Week",false,'HIGH');
-Project.createproject('Gifts');
-export {Project} ;
+const Projectt =new Projects; ///create new one everytime load or store in persitance ;
+Projectt.createproject('Default');
+
+
+export {Projectt} ;

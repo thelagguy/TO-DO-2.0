@@ -22,15 +22,11 @@
         </div>
         <div class="tasks_tab">
              <div class="tasks_header">
-                <!-- <button class="tasks_add">New Task</button> -->
+                <button class="tasks_add">New Task</button>
                 <h1>Tasks</h1>
                 </div>
                 <hr>
-                <div style="display: flex; justify-content: space-around;width: 100%;">
-                    <h1>TaskName</h1>
-                    <h1>Description</h1>
-                    <h1>Time</h1>
-                </div>
+               
                  <div class="tasks_list">
 
                  </div>
@@ -60,6 +56,37 @@
                 </div>
 
             </form>
+    </dialog>
+
+    <dialog class="task_dialog">
+        <form class="task_form">
+            <div>
+            <label for="taskname">Task Name</label>
+            <input id="taskname" required>
+            </div>
+            <div>
+                <label for="description">Description</label>
+                <input type="text" required id="description">
+            </div>
+            <div>
+                <label for="prio" >Priority</label>
+                <select name="prio" id="prio" required>
+                    <option value="HIGH">HIGH</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="LOW">LOW</option>
+                </select>
+            </div>  
+            <div>
+                <label for="date" >Date</label>
+                <select name="date" id="date" required>
+                    <option value="TODAY">TODAY</option>
+                    <option value="TOMMOROW">TOMMOROW</option>
+                    <option value="SOMEDAY">SOMEDAY</option>
+                </select>
+            </div>
+            <button class="add_task_b" type="submit">Add</button>
+            <button class="close_task_b" type="reset">Close</button>
+        </form>
     </dialog>
 </body>
 </html>

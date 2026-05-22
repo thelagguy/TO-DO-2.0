@@ -1,4 +1,6 @@
-import { Project } from "./projects.js";
+import { Projectt } from "./projects.js";
+const Project =Projectt;
+    
 
 const p_add =document.querySelector('.projects_add') ;
 const p_dialog =document.querySelector('.projects_dialog'); //// dialog for add projects
@@ -7,6 +9,8 @@ const p_f_add =document.querySelector('.p_f_add'); ///dlg add button inside
 const p_close =document.querySelector('.p_close') ;
 const projects_list =document.querySelector('.projects_list') ;
 const task_list=document.querySelector('.tasks_list');
+const tasks_add=document.querySelector('.tasks_add');
+const task_dialog=document.querySelector('.task_dialog') ;
 
 const p_f_dlt_select =document.querySelector('.p_f_dlt_select');
 const p_f_dlt =document.querySelector('.p_f_dlt') ;
@@ -63,6 +67,7 @@ displayprojects();
 displaytasks(0);
 projects_list.firstChild.setAttribute('style',`background:none; background-color:var(--clr-o); box-shadow: none; `);
 
+let current_proj =0;
 projects_list.addEventListener('click',(e)=>{
      if (Project.getproject(e.target.className) !=undefined){
         let temp =e.target ;
@@ -71,6 +76,7 @@ projects_list.addEventListener('click',(e)=>{
         });
          temp.parentElement.setAttribute('style',`background:none; background-color:var(--clr-o); box-shadow: none; `);
             displaytasks(temp.className);
+            current_proj =temp.className;
       
         // alert(Project.getproject(e.target.className));
        
@@ -78,7 +84,7 @@ projects_list.addEventListener('click',(e)=>{
         
       
 
-    
+
 }) ;
 
 
@@ -139,6 +145,9 @@ function displaytasks(proj){
                 temp.setAttribute('style','border:solid 1px green;') ;
                 break;
             }
+            const del =document.createElement('button');
+            del.className=`del${i}`;
+            del.textContent='Delete' ;
 
 
             task_list.appendChild(temp);
@@ -146,7 +155,38 @@ function displaytasks(proj){
              temp.appendChild(name);
              temp.appendChild(des);
              temp.appendChild(date);
+             temp.appendChild(del);
         }
       
     }
 }
+const add_task_b=document.querySelector('.add_task_b');
+const close_task_b=document.querySelector('.close_task_b');
+const description=document.querySelector('#description');
+const taskname =document.querySelector('#taskname') ;
+const prio =document.querySelector('#prio') ;
+const dateto=document.querySelector('#date') ;
+
+
+tasks_add.addEventListener('click',(e)=>{
+    task_dialog.showModal();
+});
+task_dialog.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    Project.createtask(current_proj,taskname.value,description.value,dateto.value,false,prio.value);   
+    displaytasks(current_proj); 
+});
+
+close_task_b.addEventListener('click',()=>{task_dialog.close()
+    
+});
+
+task_list.addEventListener('click',e=>{
+    if  (e.target.className.includes('del')){
+        let temp =e.target;
+        temp.addEventListener('click',()=>{
+            Project.deletetask(current_proj,temp.className.split('del')[1]);
+            displaytasks(current_proj);
+        });
+    }
+});
